@@ -67,13 +67,13 @@ public class Util {
         }
     }
 
-    static final class CadastroCancelado extends RuntimeException {
+    static final class AcaoCancelada extends RuntimeException {
     }
 
     private static String lerEntrada(String mensagem) {
         String entrada = IO.readln(mensagem);
         if (entrada == null || entrada.strip().equalsIgnoreCase("/voltar")) {
-            throw new CadastroCancelado();
+            throw new AcaoCancelada();
         }
         return entrada.strip();
     }

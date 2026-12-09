@@ -4,11 +4,13 @@ import static poo.avaliacao.Util.*;
 
 public class Main {
     public static String mensagem = "";
+
     static void main() {
         while (true) {
             clear();
             String opcao = exibirMenu();
-            if (opcao == null) return;
+            if (opcao == null)
+                return;
             try {
                 switch (opcao) {
                     case "1" -> {
@@ -18,6 +20,7 @@ public class Main {
                         mensagem = Cadastro.cadastrarPassageiro();
                     }
                     case "3" -> {
+                        mensagem = Cadastro.registrarVenda();
                     }
                     case "4" -> {
                     }
@@ -30,8 +33,8 @@ public class Main {
                     case "0" -> System.exit(0);
                     default -> mensagem = "Opção inválida.";
                 }
-            } catch (CadastroCancelado e) {
-                mensagem = "Cadastro cancelado.";
+            } catch (AcaoCancelada e) {
+                mensagem = "Ação cancelada.";
             }
         }
     }
@@ -48,7 +51,7 @@ public class Main {
                 7. Exibir resumo por voo
                 0. Sair
                 ====================================""");
-        if(!mensagem.isBlank()) {
+        if (!mensagem.isBlank()) {
             IO.println(mensagem);
             desenharLinha();
         }
