@@ -1,23 +1,19 @@
 package poo.avaliacao.entity;
 
 public class Passageiro {
-
-    private static int contador = 0;
-
-    private final int codigo;
+    private final String codigo;
     private final String nome;
 
-    public Passageiro(String nome) {
-        this.codigo = ++contador;
+    public Passageiro(String codigo, String nome) {
+        this.codigo = codigo;
         this.nome = nome;
     }
 
-    public int getCodigo() {
+    public String getCodigo() {
         return codigo;
     }
 
     public String getNome() {
         return nome;
     }
-
 }
