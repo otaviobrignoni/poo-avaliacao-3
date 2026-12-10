@@ -47,16 +47,11 @@ public final class SistemaVendas {
             throw new IllegalArgumentException("Passageiro não encontrado.");
         }
 
-        int assentosOcupados = 0;
-        for (Venda venda : vendas) {
-            if (venda.getVoo() == voo && !venda.isCancelada()) {
-                if (venda.getPassageiro() == passageiro) {
-                    throw new IllegalArgumentException("Este passageiro já tem uma venda confirmada para o voo.");
-                }
-                assentosOcupados++;
-            }
+        List<Venda> confirmadas = vendasConfirmadasPorVoo(voo);
+        if (confirmadas.stream().anyMatch(venda -> venda.getPassageiro() == passageiro)) {
+            throw new IllegalArgumentException("Este passageiro já tem uma venda confirmada para o voo.");
         }
-        if (assentosOcupados >= voo.getCapacidade()) {
+        if (confirmadas.size() >= voo.getCapacidade()) {
             throw new IllegalArgumentException("Voo lotado.");
         }
 
@@ -70,6 +65,40 @@ public final class SistemaVendas {
         }
     }
 
+    public static List<Venda> consultarVendasPorVoo(String codigo) {
+        Voo voo = buscarVoo(codigo);
+        return vendas.stream().filter(venda -> venda.getVoo() == voo).toList();
+    }
+
+    public static List<Venda> consultarVendasPorPassageiro(String codigo) {
+        Passageiro passageiro = buscarPassageiro(codigo);
+        return vendas.stream().filter(venda -> venda.getPassageiro() == passageiro).toList();
+    }
+
+    public static Venda cancelarVenda(String codigo) {
+        Venda venda = vendas.stream().filter(v -> v.getCodigo().equalsIgnoreCase(codigo)).findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("Venda não encontrada."));
+        if (venda.isCancelada()) {
+            throw new IllegalArgumentException("A venda já está cancelada.");
+        }
+        venda.cancelar();
+        return venda;
+    }
+
+    public static ResumoVoo resumirVoo(String codigo) {
+        Voo voo = buscarVoo(codigo);
+        List<Venda> confirmadas = vendasConfirmadasPorVoo(voo);
+        int ocupados = confirmadas.size();
+        BigDecimal total = BigDecimal.ZERO;
+        for (Venda venda : confirmadas) {
+            total = total.add(venda.getValor());
+        }
+        return new ResumoVoo(voo.getCodigo(), ocupados, voo.getCapacidade() - ocupados, total);
+    }
+
+    public record ResumoVoo(String codigoVoo, int assentosOcupados, int assentosDisponiveis, BigDecimal totalVendas) {
+    }
+
     public static List<Voo> getVoos() {
         return voos;
     }
@@ -80,6 +109,10 @@ public final class SistemaVendas {
 
     public static List<Venda> getVendas() {
         return vendas;
+    }
+
+    private static List<Venda> vendasConfirmadasPorVoo(Voo voo) {
+        return vendas.stream().filter(venda -> venda.getVoo() == voo && !venda.isCancelada()).toList();
     }
 
     private static String gerarCodigo(String prefixo) {
