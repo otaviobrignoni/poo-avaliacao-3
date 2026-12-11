@@ -154,6 +154,10 @@ final class UI {
 
     private static String cancelarVenda() {
         msgVoltar();
+        desenharLinha("Passageiros cadastrados");
+        for (Venda venda : SistemaVendas.getVendas()) {
+            IO.println(venda.getCodigo() + " - " + venda.getPassageiro().getNome());
+        }
         String codigo = lerStringValida("Digite o código da venda: ");
         Venda venda = SistemaVendas.cancelarVenda(codigo);
         return "Venda " + venda.getCodigo() + " cancelada.";
@@ -161,18 +165,30 @@ final class UI {
 
     private static String consultarPorVoo() {
         msgVoltar();
+        desenharLinha("Voos cadastrados");
+        for (Voo voo : SistemaVendas.getVoos()) {
+            IO.println(voo.getCodigo() + " - " + voo.getOrigem() + " → " + voo.getDestino());
+        }
         String codigo = lerStringValida("Digite o código do voo: ");
         return formatarVendas(SistemaVendas.consultarVendasPorVoo(codigo), "Não há vendas para este voo.");
     }
 
     private static String consultarPorPassageiro() {
         msgVoltar();
+        desenharLinha("Passageiros cadastrados");
+        for (Passageiro passageiro : SistemaVendas.getPassageiros()) {
+            IO.println(passageiro.getCodigo() + " - " + passageiro.getNome());
+        }
         String codigo = lerStringValida("Digite o código do passageiro: ");
         return formatarVendas(SistemaVendas.consultarVendasPorPassageiro(codigo), "Não há vendas para este passageiro.");
     }
 
     private static String exibirResumoPorVoo() {
         msgVoltar();
+        desenharLinha("Voos cadastrados");
+        for (Voo voo : SistemaVendas.getVoos()) {
+            IO.println(voo.getCodigo() + " - " + voo.getOrigem() + " → " + voo.getDestino());
+        }
         String codigo = lerStringValida("Digite o código do voo: ");
         ResumoVoo resumo = SistemaVendas.resumirVoo(codigo);
         return "Voo: " + resumo.codigoVoo()
