@@ -1,4 +1,4 @@
-#  Controle de Vendas de Passagens Aéreas
+# Controle de Vendas de Passagens Aéreas
 
 Protótipo de sistema de console desenvolvido em Java utilizando Programação Orientada a Objetos (POO) para o gerenciamento de voos, passageiros e emissão de passagens aéreas.
 
@@ -22,5 +22,56 @@ O sistema opera através de um menu interativo no console com as seguintes opera
 * *Controle de Vagas:* Uma venda só é confirmada se o voo e o passageiro existirem, houver assentos disponíveis e o passageiro ainda não possuir passagem confirmada para aquele mesmo voo.
 * *Política de Cancelamento:* Apenas vendas com status 'Confirmada' podem ser canceladas. Vendas canceladas permanecem no histórico, mas têm seus valores retirados do faturamento total do voo.
 * *Integridade de Dados:* O sistema bloqueia cadastros com códigos duplicados, nomes em branco, capacidades não inteiras ou menores/iguais a zero e tarifas negativas ou nulas.
-* *Tratamento de Erros:* Em caso de operação recusada, o sistema informa o motivo exato, preserva os dados já inseridos em memória e retorna ao menu principal sem interromper a execução.
+* *Tratamento de Erros:* Em caso de operação recusada, o sistema informa o motivo exato, preserva os dados já inseridos em memória e retorna ao menu correspondente à operação ou permite corrigir a entrada inválida sem interromper a execução.
 
+## Integrantes
+
+* Felipe de Liz Moraes
+* Giovana Silva de Souza
+* João Pedro Santolin Salomon
+* Michel Augusto Gabiatti
+* Otavio Rodrigo Pereira Brignoni
+
+## Requisitos e Execução
+
+* **JDK:** Java 25 (LTS).
+* **Classe de entrada:** `poo.avaliacao.Main`.
+* **Ferramenta de compilação:** Maven.
+
+Na raiz do projeto, execute:
+
+```shell
+mvn compile
+java -cp target/classes poo.avaliacao.Main
+```
+
+Também é possível executar diretamente pela IDE, abrindo a classe `Main.java`.
+
+## Demonstração
+
+### Dados do Voo
+
+| Campo | Valor |
+| --- | --- |
+| Código | SF101 |
+| Origem | Lages |
+| Destino | Florianópolis |
+| Partida | 12/12/2026 08:00 |
+| Capacidade | 1 |
+| Tarifa | R$ 250,00 |
+
+### Passageiros
+
+* Ana
+* Bruno
+
+### Roteiro
+
+| Operação | Resultado esperado |
+| --- | --- |
+| Registrar venda para Ana | 0 vagas e R$ 250,00 em vendas confirmadas |
+| Tentar registrar venda para Bruno | Venda recusada por lotação |
+| Consultar vendas por voo e passageiro | Somente venda de Ana confirmada |
+| Cancelar venda de Ana | 1 vaga disponível e R$ 0,00 em vendas confirmadas |
+| Consultar vendas novamente | Venda de Ana cancelada no histórico |
+| Repetir o cancelamento | Operação recusada, mantendo 1 vaga disponível |
